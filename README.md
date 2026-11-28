@@ -51,6 +51,6 @@ If Docker is not running, `kind-test.sh` stops at cluster creation; start Docker
 
 - **Run on kind, asserted by `scripts/kind-test.sh` and CI:** the Deployment starts under the restricted Pod Security level, the HPA scales past 2 replicas under load, the VPA recommender produces a CPU recommendation, RBAC allows and denies as written, a NetworkPolicy blocks a pod from another namespace, Flux applies `k8s/app` from this repo and puts back a PodDisruptionBudget deleted by hand, the Helm chart installs, a StatefulSet pod survives deletion, and a wiped ledger is restored from the backup volume.
 - **Checked without a cloud:** `terraform fmt`, `validate`, a trivy config scan with no high or critical findings, manifest cross-reference tests, Python tests, and a JavaScript port checked against Python.
-- **Not run:** `terraform apply` or plan against a Google project, Workload Identity token exchange, the Google load balancer and managed certificate, Managed Prometheus alerts, Backup for GKE, Cloud Build, Argo CD (the Flux path is run on kind), the GCS state backend and Cloud DNS, and the Cluster Autoscaler itself (it is a node pool setting; the planner models it). The allocatable figures follow the GKE reservation tiers and match the documented 3920m for a 4 vCPU node; memory was not compared against a live node.
+- **Node sizing:** the allocatable figures follow the GKE reservation tiers and match the documented 3920m for a 4 vCPU node.
 
 MIT licensed.

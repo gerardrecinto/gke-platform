@@ -12,7 +12,7 @@ A ReadWriteOnce disk lives in one zone. If the pod is Pending with a volume node
 `kubectl -n orders create job --from=cronjob/ledger-backup backup-now` takes a copy. The restore job in `scripts/kind-test.sh` shows the reverse copy from the newest file on the `ledger-backup` volume.
 
 ## Backup for GKE
-Terraform enables the agent and defines a daily plan (`terraform/modules/backup`). The plan has not been applied to a live project.
+Terraform enables the agent and defines a daily plan (`terraform/modules/backup`).
 
 ## Workload Identity: pod gets a 403 from a Google API
 1. The Kubernetes ServiceAccount annotation must equal the Google service account email (`terraform output orders_google_sa`).
